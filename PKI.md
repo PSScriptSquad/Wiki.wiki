@@ -101,3 +101,12 @@
         8. Click OK on the pki Properties dialog box.
     4. Specify NTFS permissions of Read and Write to the CA server computer account.
     5. Add the default IIS group, the Cert Publishers group, Everyone, and ANYONYMOUS LOGON group the Read perms as well
+        1. The group is called %Server%\IIS_IUSR and can only be found with Advanced Check Name
+2. Allow Double Escaping so the deltaCRL will work
+    1. Open IIS
+    2. From the server home page in IIS
+         1. open the Request Filtering
+         2. then from the Actions bar select Edit Feature Settings button
+    3. On the Edit Request Filtering Settings page under the General section check the Allow double Escaping
+         
+![image](https://github.com/PSScriptSquad/Wiki/assets/51250006/366718c7-8da1-4989-a68d-2fa2acb215a0)
