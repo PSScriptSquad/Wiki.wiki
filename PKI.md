@@ -117,11 +117,29 @@
     4. Place AD Sec group defined above within security filtering with read and remove Authenticated Users
     5. Computer Configuration/Policies/Windows Settings/Security Settings/Windows Defender Firewall w/ Advanced Security/Connection Security Rules:
     6. Create new rule
-         1. In the Rule Type screen select Server to Server and click Next
-         ![image](https://github.com/PSScriptSquad/Wiki/assets/51250006/ee3e8c2e-11f2-4cff-9113-7683eb1ecc0b)
-         2. In the Endpoints screen select These IP Addresses under Which Computers are in Endpoint 1, select These IP Addresses and click Add
-         ![image](https://github.com/PSScriptSquad/Wiki/assets/51250006/099fe661-0389-41e4-a0c8-c3a8cd460436)
-         3. Under This IP address or subnet enter the IP addresses of the first domain controller and click OK
+        1. In the Rule Type screen select Server to Server and click Next
+        ![image](https://github.com/PSScriptSquad/Wiki/assets/51250006/ee3e8c2e-11f2-4cff-9113-7683eb1ecc0b)
+        2. In the Endpoints screen select These IP Addresses under Which Computers are in Endpoint 1, select These IP Addresses and click Add
+        ![image](https://github.com/PSScriptSquad/Wiki/assets/51250006/099fe661-0389-41e4-a0c8-c3a8cd460436)
+        3. Under This IP address or subnet enter the IP addresses of the first domain controller and click OK
         ![image](https://github.com/PSScriptSquad/Wiki/assets/51250006/fbe75d93-6a58-4938-80f9-b66f6c950c6c)
+        ![image](https://github.com/PSScriptSquad/Wiki/assets/51250006/4103bb22-7e4c-4d8e-ae72-b730c827023a)
+        4. In the Endpoints screen select These IP Addresses under Which Computers are in Endpoint 2, select These IP Addresses and click Add.
+        5. Under This IP address or subnet enter the IP address of the second domain controller and click OK        
+        ![image](https://github.com/PSScriptSquad/Wiki/assets/51250006/34fe651e-b4ac-44d8-acc5-8c0478b115fa)
+        6. Verify the IP addresses entered are accurate and click Next. Note that in any production scenario the Connection Security Rules created will most likely span subnets instead of individual IP addresses as demonstrated in this document. The subnets can be specified instead of actual IP addresses as described in the Examples of the screenshot above.        
+        ![image](https://github.com/PSScriptSquad/Wiki/assets/51250006/c7dec43c-156a-437b-b62f-1b10ed3e7c84)
+        7. On the Requirements screen select Request authentication for inbound and outbound connections and click Next       
+        ![image](https://github.com/PSScriptSquad/Wiki/assets/51250006/fd455743-70ce-47b8-b379-e81563d92448)
+        8. Authentication method is recommended to be a certificate but that would, in this case, create a Catch 22. Instead use a preshared key using a 64 character. This may not be the best option and can be reverted if necessary for a more secure method
+        9. On the Profile screen select Domain, Private and Public and click Next
+        ![image](https://github.com/PSScriptSquad/Wiki/assets/51250006/1fb52ffa-68a1-4c37-ab2e-7c7a6d70e43c)
+        10. On the Name screen give the Connection Security Rule an appropriate name and click Finish
+        ![image](https://github.com/PSScriptSquad/Wiki/assets/51250006/bf911309-5f11-4b48-bbdf-942df3eb191e)
+
+
+
+
+
 
 
