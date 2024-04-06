@@ -24,8 +24,8 @@
     2. For Validity Period, remember that a CA cannot issue certificates with a validity period that is longer than it own remaining validity period ([See MS article here](https://techcommunity.microsoft.com/t5/configuration-manager-archive/recommendations-for-pki-key-lengths-and-validity-periods-with/ba-p/272758))
 3. Copy CAPolicy.inf to root of Windows directory
 4. Install ADCS
-    1.  
-    ```
+    1.  
+   ```  
     Add-WindowsFeature Adcs-Cert-Authority -IncludeManagementTools
     ```
 5. Install Root Ca. CAPolicy.inf will automatically be used.
