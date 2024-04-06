@@ -78,4 +78,5 @@
     3. Click next and the browse for the new root CA cert.
 10. Copy the CRL Contoso-ROOT.crl from C:\Windows\System32\CertSrv\CertEnroll to folders on revline1 & revline2 (C:\pki)
 11. Shutdown root CA
+## Setting up public facing servers for Certicate services
 
