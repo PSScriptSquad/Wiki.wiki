@@ -34,7 +34,7 @@
     Install-AdcsCertificationAuthority -CAType StandaloneRootCA -CACommonName "NBSupply Cube Root CA" -KeyLength 4096 -HashAlgorithm SHA256 -CryptoProviderName "RSA#Microsoft Software Key Storage Provider" -ValidityPeriod Years -ValidityPeriodUnits 16 -Force
     ```
 6. Use PS script to clean up invalid CDP and AIA locations and set new
-    1.  
+    1.   
     ```
     $crllist = Get-CACrlDistributionPoint; foreach ($crl in $crllist){Remove-CACrlDistributionPoint $crl.uri -Force};
     Add-CACRLDistributionPoint -Uri C:\Windows\System32\CertSrv\CertEnroll\NBSUPPLY-ROOT%8%9.crl -PublishToServer -PublishDeltaToServer -Force
