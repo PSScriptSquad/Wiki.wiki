@@ -40,18 +40,18 @@
     LoadDefaultTemplates=0
     ```
     2. For Validity Period, remember that a CA cannot issue certificates with a validity period that is longer than it own remaining validity period ([See MS article here](https://techcommunity.microsoft.com/t5/configuration-manager-archive/recommendations-for-pki-key-lengths-and-validity-periods-with/ba-p/272758))
-3. ### Copy CAPolicy.inf to root of Windows directory
+3. Copy CAPolicy.inf to root of Windows directory
 4. ### Install ADCS
     1.  
    ```  
     Add-WindowsFeature Adcs-Cert-Authority -IncludeManagementTools
     ```
-5. ### Install Root Ca. CAPolicy.inf will automatically be used.
+5. Install Root Ca. CAPolicy.inf will automatically be used.
     1.   
     ```
     Install-AdcsCertificationAuthority -CAType StandaloneRootCA -CACommonName "Contoso Cube Root CA" -KeyLength 4096 -HashAlgorithm SHA256 -CryptoProviderName "RSA#Microsoft Software Key Storage Provider" -ValidityPeriod Years -ValidityPeriodUnits 16 -Force
     ```
-6. ### Use PS script to clean up invalid CDP and AIA locations and set new
+6. Use PS script to clean up invalid CDP and AIA locations and set new
     1.   
     ```
     $crllist = Get-CACrlDistributionPoint; foreach ($crl in $crllist){Remove-CACrlDistributionPoint $crl.uri -Force};
