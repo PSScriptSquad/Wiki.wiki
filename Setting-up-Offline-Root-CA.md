@@ -1,0 +1,54 @@
+1. Make sure the time is right
+    1. [windows-time-service-tools-and-settings](https://docs.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings)
+    2. `w32tm /config /manualpeerlist:<FSMO IP> /syncfromflags:manual /update`
+    3. `net stop w32time && net start w32time`
+2. Create CAPolicy.inf
+    1.  
+   ```    
+    [Version]
+    Signature="$Windows NT$"
+    [PolicyStatementExtension]
+    Policies=InternalPolicy
+    [InternalPolicy]
+    URL=[http://pki.contoso.com/pki/cps.html]
+    [Certsrv_Server]
+    RenewalKeyLength=4096
+    RenewalValidityPeriods=Years
+    RenewalValidityPeriodUnits=16
+    CRLPeriod=Years
+    CRLPeriodUnits=16
+    CRLDeltaPeriod=Days
+    CRLDeltaPeriodUnits=0
+    LoadDefaultTemplates=0
+    ```
+    2. For Validity Period, remember that a CA cannot issue certificates with a validity period that is longer than it own remaining validity period ([See MS article here](https://techcommunity.microsoft.com/t5/configuration-manager-archive/recommendations-for-pki-key-lengths-and-validity-periods-with/ba-p/272758))
+3. Copy CAPolicy.inf to root of Windows directory
+4. Install ADCS
+    1.  
+    ```
+    Add-WindowsFeature Adcs-Cert-Authority -IncludeManagementTools
+    ```
+5. Install Root Ca. CAPolicy.inf will automatically be used.
+    1.   
+    ```
+    Install-AdcsCertificationAuthority -CAType StandaloneRootCA -CACommonName "NBSupply Cube Root CA" -KeyLength 4096 -HashAlgorithm SHA256 -CryptoProviderName "RSA#Microsoft Software Key Storage Provider" -ValidityPeriod Years -ValidityPeriodUnits 16 -Force
+    ```
+6. Use PS script to clean up invalid CDP and AIA locations and set new
+    1.  
+    ```
+    $crllist = Get-CACrlDistributionPoint; foreach ($crl in $crllist){Remove-CACrlDistributionPoint $crl.uri -Force};
+    Add-CACRLDistributionPoint -Uri C:\Windows\System32\CertSrv\CertEnroll\NBSUPPLY-ROOT%8%9.crl -PublishToServer -PublishDeltaToServer -Force
+    Add-CACRLDistributionPoint -Uri http://pki.contoso.com/pki/CONTOSO-ROOT%8%9.crl -AddToCertificateCDP -AddToFreshestCrl -Force
+    Get-CAAuthorityInformationAccess | where {$_.Uri -like '*ldap*' -or $_.Uri -like '*http*' -or $_.Uri -like '*file*'} | Remove- 
+    CAAuthorityInformationAccess -Force
+    Add-CAAuthorityInformationAccess -AddToCertificateAia http://pki.contoso.com/pki/CONTOSO-ROOT%3%4.crt -Force
+    certutil.exe –setreg CA\CRLPeriodUnits 8
+    certutil.exe –setreg CA\CRLPeriod "Years"
+    certutil.exe –setreg CA\CRLOverlapPeriodUnits 3
+    certutil.exe –setreg CA\CRLOverlapPeriod "Weeks"
+    certutil.exe –setreg CA\ValidityPeriodUnits 8
+    certutil.exe –setreg CA\ValidityPeriod "Years"
+    certutil.exe -setreg CA\AuditFilter 127
+    Restart-Service certsvc
+    ```
+
