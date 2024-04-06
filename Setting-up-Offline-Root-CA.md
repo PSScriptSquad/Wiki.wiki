@@ -31,7 +31,7 @@
 5. Install Root Ca. CAPolicy.inf will automatically be used.
     1.   
     ```
-    Install-AdcsCertificationAuthority -CAType StandaloneRootCA -CACommonName "NBSupply Cube Root CA" -KeyLength 4096 -HashAlgorithm SHA256 -CryptoProviderName "RSA#Microsoft Software Key Storage Provider" -ValidityPeriod Years -ValidityPeriodUnits 16 -Force
+    Install-AdcsCertificationAuthority -CAType StandaloneRootCA -CACommonName "Contoso Cube Root CA" -KeyLength 4096 -HashAlgorithm SHA256 -CryptoProviderName "RSA#Microsoft Software Key Storage Provider" -ValidityPeriod Years -ValidityPeriodUnits 16 -Force
     ```
 6. Use PS script to clean up invalid CDP and AIA locations and set new
     1.   
@@ -51,4 +51,7 @@
     certutil.exe -setreg CA\AuditFilter 127
     Restart-Service certsvc
     ```
+7. Publish new CRLs that will have these new changes
+    1. `certutil -crl` 
+8. Rename Root CA CRT file (C:\Windows\System32\CertSrv\CertEnroll) that was created when CA was installed. In the case for the script above, this would be CONTOSO-ROOTContoso Cube Root CA.crt
 
