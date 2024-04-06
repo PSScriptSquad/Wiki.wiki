@@ -80,5 +80,10 @@
 11. Shutdown root CA
 ## Setting up public facing servers for Certicate services
 1. IIS install and necessary folder shares and permissions
-    1. Install IIS
-    `Add-WindowsFeature Web-WebServer -IncludeManagementTools`
+    1. Install IIS `Add-WindowsFeature Web-WebServer -IncludeManagementTools`
+    2. Create folder C:\pki
+    3. In Windows Explorer, right-click the folder you just created, hover the mouse cursor over Share with, and then click Specific people. The File Sharing dialog box opens.
+        1. In File Sharing, type Cert Publishers, and then click Add. The Cert Publishers group is added to the list. In the list, in Permission Level, click the arrow next to Cert Publishers, and then click Read/Write. Click Share, and then click Done.
+        2. Close Windows Explorer.
+        3. Open the IIS console. In Server Manager, click Tools, and then click Internet Information Services (IIS) Manager.
+        4. In the Internet Information Services (IIS) Manager console tree, expand WEB1. If you are invited to get started with Microsoft Web Platform, click Cancel.
