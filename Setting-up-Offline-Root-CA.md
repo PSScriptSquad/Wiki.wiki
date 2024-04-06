@@ -54,4 +54,9 @@
 7. Publish new CRLs that will have these new changes
     1. `certutil -crl` 
 8. Rename Root CA CRT file (C:\Windows\System32\CertSrv\CertEnroll) that was created when CA was installed. In the case for the script above, this would be CONTOSO-ROOTContoso Cube Root CA.crt
-
+9. Add root certificate to GPO. Contoso uses the Default Domain Policy to publish root certs to clients
+    1. go to Computer Configuration\Policies\Windows Settings\Security Settings\Public Key Policies\Trusted Root Certification Authorities
+    2. Right click "Trusted Root Certification Authorities" and select import
+    3. Click next and the browse for the new root CA cert.
+10. Copy the CRL Contoso-ROOT.crl from C:\Windows\System32\CertSrv\CertEnroll to folders on revline1 & revline2 (C:\pki)
+11. Shutdown root CA
