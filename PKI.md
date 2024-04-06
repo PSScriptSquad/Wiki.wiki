@@ -87,3 +87,17 @@
         2. Close Windows Explorer.
         3. Open the IIS console. In Server Manager, click Tools, and then click Internet Information Services (IIS) Manager.
         4. In the Internet Information Services (IIS) Manager console tree, expand WEB1. If you are invited to get started with Microsoft Web Platform, click Cancel.
+        5. Expand Sites and then right-click the Default Web Site and then click Add Virtual Directory.
+        6. In Alias, type pki. In Physical path type C:\pki, then click OK.
+        7. Enable Anonymous access to the pki virtual directory, so that any client can check the validity of the CA certificates and CRLs. To do so:
+            1. In the Connections pane, ensure that pki is selected.
+            2. On pki Home click Authentication.
+            3. In the Actions pane, click Edit Permissions.
+            4. On the Security tab, click Edit
+            5. On the Permissions for pki dialog box, click Add.
+            6. In the Select Users, Computers, Service Accounts, or Groups, type ANONYMOUS LOGON; Everyone and then click Check Names. Click OK.
+            7. Click OK on the Select Users, Computers, Service Accounts or Groups dialog box.
+            8. Click OK on the Permissions for pki dialog box.
+        8. Click OK on the pki Properties dialog box.
+    4. Specify NTFS permissions of Read and Write to the CA server computer account.
+    5. Add the default IIS group, the Cert Publishers group, Everyone, and ANYONYMOUS LOGON group the Read perms as well
