@@ -1,22 +1,22 @@
-## Validity Periods
+### Validity Periods
 * Root CA = 16 years (MS maximum recommended for 4096 key length)
 * Sub CA = 8 years (Renew Sub CA by this point)
 * Clients = 1 years
-## Offline CA Best Practices
+### Offline CA Best Practices
 * NOT domain-joined
 * Hardened baseline
 * One local administrator account
 * Stays offline after PKI deployed
 * NIC disconnected after PKI deployed
 * No DNS entry on domain
-## Issuing CA Best Practices
+### Issuing CA Best Practices
 * Domain-joined
 * Hardened baseline
 * Exclude Domain Admins from Local Admins
 * Add Enterprise Admins to Local Admins
 * Create PKI Operators group and add to Local Admins
 ## Setting up Offline Root CA
-1. Make sure the time is right
+1. ### Make sure the time is right
     1. [windows-time-service-tools-and-settings](https://docs.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings)
     2. `w32tm /config /manualpeerlist:<FSMO IP> /syncfromflags:manual /update`
     3. `net stop w32time && net start w32time`
