@@ -107,6 +107,21 @@
     2. From the server home page in IIS
          1. open the Request Filtering
          2. then from the Actions bar select Edit Feature Settings button
-    3. On the Edit Request Filtering Settings page under the General section check the Allow double Escaping
-         
-![image](https://github.com/PSScriptSquad/Wiki/assets/51250006/366718c7-8da1-4989-a68d-2fa2acb215a0)
+    3. On the Edit Request Filtering Settings page under the General section check the Allow double Escaping         
+    ![image](https://github.com/PSScriptSquad/Wiki/assets/51250006/366718c7-8da1-4989-a68d-2fa2acb215a0)
+3. Secure Traffic between CA and Public CDP servers via IPSec tunnel
+    1. [Support documentation](https://techcommunity.microsoft.com/t5/core-infrastructure-and-security/securing-dc-to-dc-communication-with-ipsec-using-windows/ba-p/257700)
+    2. Create an AD security group (CA Infrastructure) that contains the Subordinate CA and CDP servers (PKEye, Revline1, Revline2)
+         1. Restart the servers so SecGroup membership populates
+    3. Create a new GPO named CA-to-CDP IPSec with WFAS
+    4. Place AD Sec group defined above within security filtering with read and remove Authenticated Users
+    5. Computer Configuration/Policies/Windows Settings/Security Settings/Windows Defender Firewall w/ Advanced Security/Connection Security Rules:
+    6. Create new rule
+         1. In the Rule Type screen select Server to Server and click Next
+         ![image](https://github.com/PSScriptSquad/Wiki/assets/51250006/ee3e8c2e-11f2-4cff-9113-7683eb1ecc0b)
+         2. In the Endpoints screen select These IP Addresses under Which Computers are in Endpoint 1, select These IP Addresses and click Add
+         ![image](https://github.com/PSScriptSquad/Wiki/assets/51250006/099fe661-0389-41e4-a0c8-c3a8cd460436)
+         3. Under This IP address or subnet enter the IP addresses of the first domain controller and click OK
+        ![image](https://github.com/PSScriptSquad/Wiki/assets/51250006/fbe75d93-6a58-4938-80f9-b66f6c950c6c)
+
+
