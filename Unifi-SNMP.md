@@ -26,8 +26,8 @@ Using the Paessler MIB Importer tool with those MIBs imported, I found “agent 
 
 Head on over to https://regex101.com/ and learn regex. After hundreds of complex PowerShell scripts, regex isn’t so bad any more. I used to hate it more than UniFi switches, but not anymore. Put “ 5 Secs ( 40.5992%) 60 Secs ( 30.4219%) 300 Secs ( 28.6936%)” in the TEST STRING box and start building a regular expression to extract the numbers from the string. I don't want to teach how to write regex expressions in this guide so here are a couple of ways to make that happen:
 
-* ^.*5 Secs \(.*?%\).*60 Secs \( (.*?)%\).*300 Secs.*\(.*?%\)$
-* (\d+\.\d+).*?(\d+\.\d+).*?(\d+\.\d+)
+* `^.*5 Secs \(.*?%\).*60 Secs \( (.*?)%\).*300 Secs.*\(.*?%\)$`
+* `(\d+\.\d+).*?(\d+\.\d+).*?(\d+\.\d+)`
 
 I suggest you play with the examples provided to learn how it works.
 
@@ -37,13 +37,13 @@ Configure the SNMP Custom string sensor in PRTG:
     1. OID: 1.3.6.1.4.1.4413.1.1.1.1.4.9.0
 
 2. Keyword Search
-    1. Response Must Include: ^.*5 Secs \(.*?%\).*60 Secs \( (.*?)%\).*300 Secs.*\(.*?%\)$
+    1. Response Must Include: `^.*5 Secs \(.*?%\).*60 Secs \( (.*?)%\).*300 Secs.*\(.*?%\)$`
     2. Search Method: Regular expression
 
 3. Extended Processing
     1. Interpret Result As: String
     2. Numeric Value Extraction: Use a regular expression for extraction
-    3. Regular Expression: ^.*5 Secs \( .*?%\).*60 Secs \( (.*?)%\).*300 Secs.*\( .*?%\)$
+    3. Regular Expression: `^.*5 Secs \( .*?%\).*60 Secs \( (.*?)%\).*300 Secs.*\( .*?%\)$`
         1. Parentheses in regex are special. They signify a parsed group. Backslash is used to escape, so the next character is taken at face value and not as a special symbol.
     4. Index of Capturing Group: 2
         1. For PRTG the index starts at 1 and the whole matching string counts as the 1st match. On the right side of the [regex101](https://regex101.com/) site under match information you can see the groups. So group 1 will be index 2 in PRTG. So for the expression defined above use 2.
