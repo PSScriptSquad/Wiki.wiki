@@ -1,4 +1,4 @@
-## Purpose
+# Purpose
 
 These instructions provide a comprehensive guide to setting up a Public Key Infrastructure (PKI) using PowerShell. PKI is a crucial component for ensuring secure communication over networks, particularly in environments where data confidentiality, integrity, and authenticity are paramount. The instructions cover various aspects of PKI implementation, including generating and managing digital certificates, creating certificate authorities, and configuring certificate revocation lists. By following these instructions, users can establish a robust PKI infrastructure tailored to their organization's needs, enabling secure communication and authentication between networked devices and users.
 
