@@ -348,3 +348,25 @@ end
   "version": "4.2.6"
 }
 ```
+
+## pfSense config
+Install Telegraf
+
+```
+[[inputs.tail]]
+  files = ["/var/log/pfblockerng/dnsbl.log"]
+  name_suffix = "_dnsbl"
+  data_format = "csv"
+  csv_delimiter = ","
+  csv_tag_columns = ["destination","source","tld"]
+  csv_column_names = ["BlockType","timestamp","destination","source","call","BlockMethod","BlockList","tld","DefinedList","hitormiss"]
+
+[[inputs.tail]]
+  files = ["/var/log/pfblockerng/ip_block.log"]
+  name_suffix = "_ipblock"
+  data_format = "csv"
+  csv_delimiter = ","
+  csv_tag_columns = ["GeoIP","FeedName","SrcIP","DstIP"]
+  csv_column_types = ["string","string","string","string","string","int","int","string","string","string","string","string","string","string","string","string","string","string","string","string","string"]
+  csv_column_names = ["timestamp","TrackerID","Interface","InterfaceName","action","IPVersion","ProtocolID","Protocol","SrcIP","DstIP","SrcPort","DstPort","Dir","GeoIP","AliasName","IPEvaluated","FeedName","ResolvedHostname","ClientHostname","ASN","DuplicateEventStatus"]
+```
