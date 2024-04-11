@@ -1,3 +1,9 @@
+## Purpose
+
+These instructions provide a comprehensive guide to setting up a Public Key Infrastructure (PKI) using PowerShell. PKI is a crucial component for ensuring secure communication over networks, particularly in environments where data confidentiality, integrity, and authenticity are paramount. The instructions cover various aspects of PKI implementation, including generating and managing digital certificates, creating certificate authorities, and configuring certificate revocation lists. By following these instructions, users can establish a robust PKI infrastructure tailored to their organization's needs, enabling secure communication and authentication between networked devices and users.
+
+Furthermore, the instructions delve into advanced topics such as certificate template customization, certificate revocation mechanisms, and best practices for PKI deployment and management. They provide insights into managing PKI infrastructure efficiently, ensuring compliance with industry standards and regulatory requirements, and troubleshooting common issues that may arise during implementation. Overall, these instructions serve as a valuable resource for IT professionals seeking to deploy and maintain a secure PKI environment using PowerShell, empowering them to establish a strong foundation for secure communication and data protection within their organization.
+
 ### Validity Periods
 * Root CA = 16 years (MS maximum recommended for 4096 key length)
 * Sub CA = 8 years (Renew Sub CA by this point)
