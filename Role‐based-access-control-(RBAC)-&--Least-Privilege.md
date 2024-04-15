@@ -34,7 +34,7 @@ Integrating AGDLP principles into the structured approach of RBAC and nested Act
 AGDLP naming schemas play a crucial role in maintaining clarity and organization within Active Directory. By following this naming convention, administrators can easily identify the purpose and scope of each group. A standardized approach simplifies group management and aids in understanding the group's function and membership. Additionally, incorporating descriptive names, such as "SalesTeam" or "FinanceAdmins," further enhances the clarity and usability of AGDLP naming schemas. A good naming convention should have the following criteria:
 
 * Be easy to read.
-* Be simple enough to [parse with scripts](https://www.techtarget.com/searchwindowsserver/Comprehensive-PowerShell-guide-for-new-and-seasoned-admins).* 
+* Be simple enough to parse with scripts. 
 * Contain no whitespace characters, such as spaces.
 * Contain no special characters -- characters that are not numbers or from the alphabet -- except for the underscore or minus sign.
 
