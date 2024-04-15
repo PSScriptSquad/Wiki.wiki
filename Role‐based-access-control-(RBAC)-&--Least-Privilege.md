@@ -12,3 +12,5 @@ For example, if there's a shared folder containing sensitive documents, there wo
 
 This structured approach streamlines management tasks while fortifying security measures, as users are granted access only to the resources essential for their roles. Moreover, nested groups simplify permission tracking, granting administrators a transparent overview of resource access across the organization. In essence, leveraging nested groups in Active Directory offers a more organized and efficient method for managing access control, thereby mitigating the risks associated with directly assigning role groups to resources.
 
+For a more complete understanding please watch this video https://www.youtube.com/watch?v=e-8kb6wCEhQ
+
