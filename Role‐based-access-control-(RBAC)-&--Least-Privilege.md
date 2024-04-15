@@ -18,6 +18,15 @@ For example, if there's a shared folder containing sensitive documents, there wo
 
 ![image](https://github.com/PSScriptSquad/Wiki/assets/51250006/4a2dca7f-ed8f-423a-89a4-261dc47250a6)
 
+* Nest user role management groups
+    * e.g. "Sales"
+* Into resource access rule groups
+    * ACL_Resource_Capability
+        * e.g. ACL_Sales Folders_Read
+    * Assign permissions to implement access level
+* Based on business logic
+* Users -> Role -> Rule -> Resource
+
 This structured approach streamlines management tasks while fortifying security measures, as users are granted access only to the resources essential for their roles. Moreover, nested groups simplify permission tracking, granting administrators a transparent overview of resource access across the organization. In essence, leveraging nested groups in Active Directory offers a more organized and efficient method for managing access control, thereby mitigating the risks associated with directly assigning role groups to resources.
 
 ## External Resources
