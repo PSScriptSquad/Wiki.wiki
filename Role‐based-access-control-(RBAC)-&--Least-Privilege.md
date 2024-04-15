@@ -38,14 +38,73 @@ AGDLP naming schemas play a crucial role in maintaining clarity and organization
 * Contain no whitespace characters, such as spaces.
 * Contain no special characters -- characters that are not numbers or from the alphabet -- except for the underscore or minus sign.
 
-### Examples
+## Role Groups
 
-* **Role groups (Global groups)**
+* Define users / computers
+    * Business‐driven criteria
+    * Job / role in company
+    * Business unit / function / department / team
+    * Location (site)
+    * Seniority
+* Will typically be very clear
+    * e.g. you are an Dev Manager, in Atlanta
+* Roles’ membership should be highly trusted
+    * Role groups will be assigned resources, etc. by resource owners
+* Roles should be driven by authoritative sources
+    * When possible
+    * Dynamic role maintenance
+    * HR database -> designation of certain user roles
+    * Computer inventory -> designation of roles for workstations
+* Implement as global security groups
+* Membership
+    * Users & computers
+        * Typically a role will have users or computers
+        * Some roles have both users and computers (“location”)
+    * Other roles
+        * Role group nesting will reflect your organization chart
+* Example:
     * Naming convention: Role_[Department]_[RoleName]
     * Examples: Role_IT_Helpdesk or Role_HR_Managers
-* **Rule groups (Domain Local groups)**
-    * Naming convention: ACL_[PermissionCategory][PermissionDescription][PermissionType]
-    * Examples: ACL_Fileshare_HR-Common_Read or ACL_Computer_Server1_Logon or ACL_Computer_Server1_LocalAdmin.
+
+## Rule Groups
+
+* The naming schema is critically important to ensure standardization
+* Components and delimiters
+    * e.g. GroupTypePrefix_GroupName_Modifier
+    * Delimiter
+        * Underscore (“_”)
+        * Do not use _ elsewhere
+        * Facilitates automation, provisioning & presentation
+* Prefix
+    * Defines group’s function/purpose/type
+    * ACL = “resource access”
+    * Facilitates discoverability & use of groups
+    * Sorting & grouping “lists” of groups
+* Naming convention
+    * ACL_[Resource]_[AccessLevel]
+        * Example:
+            * ACL_Sales-Folders_Edit
+            * ACL_HR-Common_Read
+            * ACL_Sales-Folders_Read
+    * SYS_scope_capability
+        * Example:
+            * SYS_LON Clients_Admins
+            * SYS_FileServer_Backup
+    * APP_application
+    * GPO_ (GPO filtering)
+        * Used to filter GPO application
+    * SQL_
+    * WEB_
+    * NET_
+* Implement as domain local security groups
+    * Best practice for long‐term flexibility of RBM
+    * Use to scope management within same domain
+    * Use global security groups when the rule is implemented using Group Policy security group filtering (GPO_ groups)
+* Membership
+    * Typically: user role groups and computer roles
+    * Exceptions: individual users and/or computers
+
+
 
 ## External Resources
 
