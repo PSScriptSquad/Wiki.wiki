@@ -16,6 +16,8 @@ Role groups serve the purpose of configuring access for users based on their des
 
 For example, if there's a shared folder containing sensitive documents, there would be a rule group specifically designated for accessing that folder. This rule group would be nested within higher-level role groups representing responsibilities within the organization.
 
+![image](https://github.com/PSScriptSquad/Wiki/assets/51250006/4a2dca7f-ed8f-423a-89a4-261dc47250a6)
+
 This structured approach streamlines management tasks while fortifying security measures, as users are granted access only to the resources essential for their roles. Moreover, nested groups simplify permission tracking, granting administrators a transparent overview of resource access across the organization. In essence, leveraging nested groups in Active Directory offers a more organized and efficient method for managing access control, thereby mitigating the risks associated with directly assigning role groups to resources.
 
 ## External Resources
