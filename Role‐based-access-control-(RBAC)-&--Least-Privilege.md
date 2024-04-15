@@ -29,6 +29,8 @@ For example, if there's a shared folder containing sensitive documents, there wo
 
 Integrating AGDLP principles into the structured approach of RBAC and nested Active Directory groups enhances the overall access control framework, providing administrators with a systematic method for managing permissions, a transparent overview of resource access and enforcing security policies across the organization. By combining RBAC, least privilege, and AGDLP, organizations can establish a robust and efficient access control mechanism that aligns with their specific security requirements and organizational needs.
 
+## Security Groups Naming Schema
+
 ## External Resources
 
 * For a more complete understanding please watch this video [Administrators’ Idol Windows and Active Directory Best Practices](https://www.youtube.com/watch?v=e-8kb6wCEhQ) 
