@@ -16,7 +16,7 @@ Role groups serve the purpose of configuring access for users based on their des
 
 For example, if there's a shared folder containing sensitive documents, there would be a rule group specifically designated for accessing that folder. This rule group would be nested within higher-level role groups representing responsibilities within the organization.
 
-![image](https://github.com/PSScriptSquad/Wiki/assets/51250006/4a2dca7f-ed8f-423a-89a4-261dc47250a6)
+![image](https://github.com/PSScriptSquad/Wiki/assets/51250006/cd07d4cf-57cb-49a3-942e-1023dd038d6d)
 
 * Nest user role management groups
     * e.g. "Sales"
