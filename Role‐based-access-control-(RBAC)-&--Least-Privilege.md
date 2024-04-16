@@ -18,14 +18,6 @@ For example, if there's a shared folder containing sensitive documents, there wo
 
 ![image](https://github.com/PSScriptSquad/Wiki/assets/51250006/b43dc977-0581-4e11-a518-16d3436033a7)
 
-* Nest user role management groups
-    * e.g. "Sales"
-* Into resource access rule groups
-    * ACL_Resource_Capability
-        * e.g. ACL_Sales Folders_Read
-    * Assign permissions to implement access level
-* Based on business logic
-* Users -> Role -> Rule -> Resource
 
 Integrating AGDLP principles into the structured approach of RBAC and nested Active Directory groups enhances the overall access control framework, providing administrators with a systematic method for managing permissions, a transparent overview of resource access and enforcing security policies across the organization. By combining RBAC, least privilege, and AGDLP, organizations can establish a robust and efficient access control mechanism that aligns with their specific security requirements and organizational needs.
 
@@ -37,6 +29,7 @@ AGDLP naming schemas play a crucial role in maintaining clarity and organization
 * Be simple enough to parse with scripts. 
 * Contain no whitespace characters, such as spaces.
 * Contain no special characters -- characters that are not numbers or from the alphabet -- except for the underscore or minus sign.
+* Users -> Role -> Rule -> Resource
 
 ## Role Groups
 
