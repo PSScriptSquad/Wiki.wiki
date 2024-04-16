@@ -50,3 +50,9 @@ To guarantee smooth and uninterrupted authentication services, ensuring redundan
 After traffic aligns with a suitable connection request policy, it proceeds to the network policies, akin to firewall rules, where connections are scrutinized from top to bottom. If no match is found, the traffic is dropped. Network policies constitute the crux of RADIUS server configuration, housing directives from various RADIUS clients. To prevent inadvertent matching of authorization attempts with incorrect network policies, we employ unique RADIUS attributes in the conditions field, ensuring precise client-policy alignment. Typically, the NAS Identifier serves as this unique attribute. Conditions within the network policy encompass NAS port type, defining the OSI model layer 1 type, Active Directory security group constraints, authorization types, and more. 
 
 Authentication can pose challenges as the supplicant can only transmit one set of credentials at a time. To address this limitation, we've devised a workaround, exemplified in our wired dynamic VLAN assignment setup. Here, two network policies are employed—one for the computer and another for the user. Through a configured supplicant, designated as "Authentication Mode: user or computer," and with "This network uses a different VLAN for authentication" enabled under Single Sign-On, the computer authenticates prior to user login, allowing for updates and group policy to take effect upon boot. Subsequently, upon user login, authentication occurs, and the user is directed to their designated role-based VLAN.
+
+### Configuration 
+#### RADIUS Proxy
+
+
+
