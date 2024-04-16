@@ -62,6 +62,9 @@ AGDLP naming schemas play a crucial role in maintaining clarity and organization
         * Some roles have both users and computers (“location”)
     * Other roles
         * Role group nesting will reflect your organization chart
+* Represent Business Requirements
+    * Role groups are “nested” into capability groups. Or, said in reverse Rules are assigned to roles.
+    * This “layer” should be 100% aligned with business requirements.
 * Example:
     * Naming convention: Role_[Department]_[RoleName]
     * Examples: Role_IT_Helpdesk or Role_HR_Managers
@@ -103,8 +106,22 @@ AGDLP naming schemas play a crucial role in maintaining clarity and organization
 * Membership
     * Typically: user role groups and computer roles
     * Exceptions: individual users and/or computers
+* “Double Rule” Solution
+    * ACL_Sales-Folders_Read has Read permission
+        * Rule for “normal” read access
+    * ACL_All-Folders_Read has Read permission
+        * Auditors get read permission from this rule instead of being nested into every _Read rule group
+    * This is important for high‐level admins and users
+        * Prevents over‐nesting
 
+## Visibility And Auditing
 
+* With the above implemented the question of, "Who has access to what?" can easily be answered!
+    * ADUC: traverse group Members
+    * dsget group <GroupDN> ‐members ‐expand
+        * Shows members of group (GroupDN), optionally including nested members (‐expand)
+    * Get‐ADGroupMember <GroupDN> ‐recursive | Select sAMAccountName
+    * Custom PowerShell Scripts
 
 ## External Resources
 
