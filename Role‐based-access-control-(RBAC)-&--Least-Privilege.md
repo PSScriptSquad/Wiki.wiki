@@ -84,7 +84,7 @@ convention to ensure standardization
             * ACL_Sales-Folders_Read
     * SYS_scope_capability
         * Example:
-            * SYS_LON Clients_Admins
+            * SYS_LON-Clients_Admins
             * SYS_FileServer_Backup
     * APP_application
     * GPO_ (GPO filtering)
