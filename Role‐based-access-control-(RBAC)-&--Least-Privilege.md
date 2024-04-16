@@ -23,7 +23,7 @@ Integrating AGDLP principles into the structured approach of RBAC and nested Act
 
 ## Security Groups Naming Schema
 
-AGDLP naming schemas play a crucial role in maintaining clarity and organization within Active Directory. By following this naming convention, administrators can easily identify the purpose and scope of each group. A standardized approach simplifies group management and aids in understanding the group's function and membership. Additionally, incorporating descriptive names, such as "SalesTeam" or "FinanceAdmins," further enhances the clarity and usability of AGDLP naming schemas. A good naming convention should have the following criteria:
+AGDLP naming schemas play a crucial role in maintaining clarity and organization within Active Directory. By following a naming convention, administrators can easily identify the purpose and scope of each group. A standardized approach simplifies group management and aids in understanding the group's function and membership. Additionally, incorporating descriptive names, such as "SalesTeam" or "FinanceAdmins," further enhances the clarity and usability of AGDLP naming schemas. A good naming convention should have the following criteria:
 
 * Be easy to read.
 * Be simple enough to parse with scripts. 
@@ -43,8 +43,7 @@ AGDLP naming schemas play a crucial role in maintaining clarity and organization
     * e.g. you are an Dev Manager, in Atlanta
 * Roles’ membership should be highly trusted
     * Role groups will be assigned resources, etc. by resource owners
-* Roles should be driven by authoritative sources
-    * When possible
+* When possible Roles should be driven by authoritative sources
     * Dynamic role maintenance
     * HR database -> designation of certain user roles
     * Computer inventory -> designation of roles for workstations
@@ -56,7 +55,7 @@ AGDLP naming schemas play a crucial role in maintaining clarity and organization
     * Other roles
         * Role group nesting will reflect your organization chart
 * Represent Business Requirements
-    * Role groups are “nested” into capability groups. Or, said in reverse Rules are assigned to roles.
+    * Role groups are “nested” into capability groups. Or said in reverse, Rules are assigned to roles.
     * This “layer” should be 100% aligned with business requirements.
 * Example:
     * Naming convention: Role_[Department]_[RoleName]
@@ -64,7 +63,8 @@ AGDLP naming schemas play a crucial role in maintaining clarity and organization
 
 ## Rule Groups
 
-* The naming schema is critically important to ensure standardization
+* The naming schema is critically important, so establish and adhere to a strict naming
+convention to ensure standardization
 * Components and delimiters
     * e.g. GroupTypePrefix_GroupName_Modifier
     * Delimiter
@@ -93,9 +93,8 @@ AGDLP naming schemas play a crucial role in maintaining clarity and organization
     * WEB_
     * NET_
 * Implement as domain local security groups
-    * Best practice for long‐term flexibility of RBM
-    * Use to scope management within same domain
-    * Use global security groups when the rule is implemented using Group Policy security group filtering (GPO_ groups)
+    * Best practice for long‐term flexibility of Role based managenent
+    * As the rare exception, use global security groups when the rule is implemented using Group Policy security group filtering (GPO_ groups)
 * Membership
     * Typically: user role groups and computer roles
     * Exceptions: individual users and/or computers
