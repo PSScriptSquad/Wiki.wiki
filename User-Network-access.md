@@ -31,3 +31,9 @@ Leveraging technologies such as Network Policy Server (NPS), Microsoft's impleme
 
 Network Policy Server is a component of the Windows Server operating system that allows for the creation and enforcement of network access policies. It serves as a RADIUS server, enabling centralized authentication, authorization, and accounting for network access. To implement DVA, you would configure NPS to communicate with your network switches, and access points acting as the intermediary for user authentication and VLAN assignment.
 
+Dynamic VLAN Assignment (DVA) relies on three primary components: the supplicant, the authenticator, and the authentication server, also known as the RADIUS server.
+
+* The supplicant, such as a laptop or smartphone, initiates the request for network access. 
+* The authenticator, which includes devices like VPN servers, switches, and access points, facilitates communication between the supplicant and the authentication server.
+* The authentication server, referred to as the Network Policy Server (NPS) in Windows environments, verifies the supplicant's credentials and manages the dynamic assignment of VLANs based on predefined policies.
+
