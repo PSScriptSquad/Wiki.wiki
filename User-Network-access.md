@@ -74,7 +74,7 @@ This configuration is mirrored onto the other RADIUS Proxy server through a Powe
         * Settings
             * Authentication Provider Name: Primary
             * Accounting Provider Name: Primary
-    * Ethernet DVA
+    * Wireless DVA
         * Conditions
             * Called Station ID:   :SSID$
             * Client IPv4 Address: ^10\.3\.200\.(5[0-9])$
