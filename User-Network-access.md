@@ -37,3 +37,4 @@ Dynamic VLAN Assignment (DVA) relies on three primary components: the supplicant
 * The authenticator, which includes devices like VPN servers, switches, and access points, facilitates communication between the supplicant and the authentication server.
 * The authentication server, referred to as the Network Policy Server (NPS) in Windows environments, verifies the supplicant's credentials and manages the dynamic assignment of VLANs based on predefined policies.
 
+To ensure seamless and uninterrupted authentication services, redundancy for the authentication server is paramount. In the event of server failure or maintenance, Active-Active redundant systems provide failover capabilities, minimizing downtime and ensuring continuous access to network resources.
