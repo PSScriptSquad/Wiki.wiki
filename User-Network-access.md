@@ -23,11 +23,13 @@ With DVA, when a user or device connects to the network, the network infrastruct
 
 Additionally, DVA facilitates scalability and agility within the network infrastructure, allowing organizations to adapt quickly to changing user requirements or business needs without manual intervention. By leveraging DVA alongside other network segmentation techniques, organizations can achieve robust security, compliance, and manageability while minimizing administrative overhead and maximizing operational efficiency.
 
-## Sounds great, but how?
+# Sounds great, but how?
 
 Leveraging technologies such as Network Policy Server (NPS), Microsoft's implementation of a Remote Authentication Dial-in User Service (RADIUS) Server, and network infrastructure supporting 802.1x authentication, DVA offers a streamlined method for enforcing granular access controls within the network environment.
 
-### Network Policy Server (NPS)
+## Network Policy Server (NPS)
+
+### Overview
 
 Network Policy Server is a component of the Windows Server operating system that allows for the creation and enforcement of network access policies. It serves as a RADIUS server, enabling centralized authentication, authorization, and accounting for network access. To implement DVA, you would configure NPS to communicate with your network switches, and access points acting as the intermediary for user authentication and VLAN assignment.
 
@@ -37,8 +39,10 @@ Dynamic VLAN Assignment (DVA) relies on three primary components: the supplicant
 * The authenticator, which includes devices like VPN servers, switches, and access points, facilitates communication between the supplicant and the authentication server.
 * The authentication server, referred to as the Network Policy Server (NPS) in Windows environments, verifies the supplicant's credentials and manages the dynamic assignment of VLANs based on predefined policies.
 
-To guarantee smooth and uninterrupted authentication services, ensuring redundancy for the authentication server is essential. In case of server failure or maintenance, Active-Active redundant systems offer failover capabilities, reducing downtime and maintaining continuous access to network resources. Achieving redundancy for the authentication server involves configuring redundant RADIUS proxies running Network Policy Server (NPS). All RADIUS clients within the network infrastructure are directed to these redundant proxies. Connection request policies are then established on the NPS Proxy servers to govern the distribution of RADIUS traffic among the authentication servers.
+### High Availability
 
 ![RADIUS Flow Diagram](https://github.com/PSScriptSquad/Wiki/assets/51250006/4ada743f-a90a-43e6-a4d7-6ab926329aad)
+
+To guarantee smooth and uninterrupted authentication services, ensuring redundancy for the authentication server is essential. In case of server failure or maintenance, Active-Active redundant systems offer failover capabilities, reducing downtime and maintaining continuous access to network resources. Achieving redundancy for the authentication server involves configuring redundant RADIUS proxies running Network Policy Server (NPS). All RADIUS clients within the network infrastructure are directed to these redundant proxies. Connection request policies are then established on the NPS Proxy servers to govern the distribution of RADIUS traffic among the authentication servers.
 
 
