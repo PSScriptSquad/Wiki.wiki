@@ -23,3 +23,11 @@ With DVA, when a user or device connects to the network, the network infrastruct
 
 Additionally, DVA facilitates scalability and agility within the network infrastructure, allowing organizations to adapt quickly to changing user requirements or business needs without manual intervention. By leveraging DVA alongside other network segmentation techniques, organizations can achieve robust security, compliance, and manageability while minimizing administrative overhead and maximizing operational efficiency.
 
+## Sounds great, but how?
+
+Leveraging technologies such as Network Policy Server (NPS), Microsoft's implementation of a Remote Authentication Dial-in User Service (RADIUS) Server, and network infrastructure supporting 802.1x authentication, DVA offers a streamlined method for enforcing granular access controls within the network environment.
+
+### Network Policy Server (NPS)
+
+Network Policy Server is a component of the Windows Server operating system that allows for the creation and enforcement of network access policies. It serves as a RADIUS server, enabling centralized authentication, authorization, and accounting for network access. To implement DVA, you would configure NPS to communicate with your network switches, and access points acting as the intermediary for user authentication and VLAN assignment.
+
