@@ -27,72 +27,12 @@ Additionally, DVA facilitates scalability and agility within the network infrast
 
 Leveraging technologies such as Network Policy Server (NPS), Microsoft's implementation of a Remote Authentication Dial-in User Service (RADIUS) Server, and network infrastructure supporting 802.1x authentication, DVA offers a streamlined method for enforcing granular access controls within the network environment.
 
-## Network Policy Server (NPS)
-
-### Overview
-
-Network Policy Server is a component of the Windows Server operating system that allows for the creation and enforcement of network access policies. It serves as a RADIUS server, enabling centralized authentication, authorization, and accounting for network access. To implement DVA, you would configure NPS to communicate with your network switches, and access points acting as the intermediary for user authentication and VLAN assignment.
-
-Dynamic VLAN Assignment (DVA) relies on three primary components: the supplicant, the authenticator, and the authentication server, also known as the RADIUS server.
-
-* The supplicant, such as a laptop or smartphone, initiates the request for network access. 
-* The authenticator, which includes devices like VPN servers, switches, and access points, facilitates communication between the supplicant and the authentication server.
-* The authentication server, referred to as the Network Policy Server (NPS) in Windows environments, verifies the supplicant's credentials and manages the dynamic assignment of VLANs based on predefined policies.
-
-### High Availability
-
-![RADIUS Flow Diagram](https://github.com/PSScriptSquad/Wiki/assets/51250006/4ada743f-a90a-43e6-a4d7-6ab926329aad)
-
-Ensuring seamless and uninterrupted authentication services demands a robust redundancy strategy for the authentication server. In the face of server failures or maintenance, Active-Active redundant systems provide failover capabilities, guaranteeing continuous access to network resources. This redundancy extends across the entire RADIUS infrastructure, comprising six servers: two each for RADIUS Proxy, RADIUS Authentication, and 2FA.
-
-All RADIUS clients within the network infrastructure are routed to these redundant proxies. Connection request policies are then established on the NPS Proxy servers to manage the distribution of RADIUS traffic among the authentication and 2FA servers. However, native support for synchronizing configurations across these redundant servers and proxies is lacking in Windows.
-
-To overcome this challenge, a meticulous approach was adopted. Initially, a PowerShell script was employed to export the NPS configuration from the primary authentication server to the secondary. This script ran on the secondary server, scheduled to execute at 15-minute intervals, ensuring regular synchronization of policies. However, an unforeseen issue occurred when the primary server crashed, causing the secondary server to copy and import an empty policy.
-
-To remedy this issue, a new script was devised. This revised script, still operating on the secondary server, was configured to copy configurations to the primary server, thus ensuring robust redundancy without the risk of data loss or policy corruption.
-
-```
-Export-NpsConfiguration -Path C:\TEMP\LocalNPSExportedConfig.xml
-
-$CurrentServerNPS = $env:computername
-
-#Create an NPS Sync Event Source if it doesn't already exist
-if (!(get-eventlog -logname "System" -source "NPS-Sync")) {new-eventlog -logname "System" -source "NPS-Sync"}
- 
-$NPServers = Get-ADGroupMember "RAS and IAS Servers"
-$NPServers | ForEach-Object {
-
-	$NPServerName = $_.Name
-
-	if ($NPServerName -ne $CurrentServerNPS) {
-	
-		#Write an error and exit the script if an exception is ever thrown
-		trap {write-eventlog -logname "System" -eventID 1 -source "NPS-Sync" -EntryType "Error" -Message "An Error occured during NPS Sync: $_. Script run from $($MyInvocation.MyCommand.Definition)"; exit}
-		
-		$NPServerName
-		$TargetSession = New-PSSession -ComputerName $NPServerName
-Copy-Item -ToSession $TargetSession -Path "C:\TEMP\LocalNPSExportedConfig.xml" -Destination "C:\TEMP\LocalNPSExportedConfig.xml" -Recurse 
-		$configExportResult = Invoke-Command -ComputerName $NPServerName -ScriptBlock {
-netsh nps export filename = C:\TEMP\BackupNPSExportedConfig.xml exportPSK = yes}
-		$configImportResult = Invoke-Command -ComputerName $NPServerName -ScriptBlock {
-netsh nps import filename = C:\TEMP\LocalNPSExportedConfig.xml}
-	}
-#Compose and Write Success Event
-$successText = "Network Policy Server Configuration successfully synchronized to $NPServerName.
-
-Export Results: ($NPServerName Backed up NPS configuration to C:\TEMP\BackupNPSExportedConfig.xml)  $configExportResult
-
-Import Results: ($CurrentServerNPS imported the configuration into $NPServerName) 
-```
 
 
 
 
-### Configuration Summary
 
-After traffic aligns with a suitable connection request policy, it proceeds to the network policies, akin to firewall rules, where connections are scrutinized from top to bottom. If no match is found, the traffic is dropped. Network policies constitute the crux of RADIUS server configuration, housing directives from various RADIUS clients. To prevent inadvertent matching of authorization attempts with incorrect network policies, we employ unique RADIUS attributes in the conditions field, ensuring precise client-policy alignment. Typically, the NAS Identifier serves as this unique attribute. Conditions within the network policy encompass NAS port type, defining the OSI model layer 1 type, Active Directory security group constraints, authorization types, and more. 
 
-Authentication can pose challenges as the supplicant can only transmit one set of credentials at a time. To address this limitation, we've devised a workaround, exemplified in our wired dynamic VLAN assignment setup. Here, two network policies are employed—one for the computer and another for the user. Through a configured supplicant, designated as "Authentication Mode: user or computer," and with "This network uses a different VLAN for authentication" enabled under Single Sign-On, the computer authenticates prior to user login, allowing for updates and group policy to take effect upon boot. Subsequently, upon user login, authentication occurs, and the user is directed to their designated role-based VLAN.
 
 ### Example Configuration 
 #### RADIUS Proxy
