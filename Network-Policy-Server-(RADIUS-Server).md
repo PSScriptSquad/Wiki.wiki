@@ -10,9 +10,9 @@ The RADIUS authentication process relies on three primary components: the suppli
 
 ## High Availability
 
-![RADIUS Flow Diagram](https://github.com/PSScriptSquad/Wiki/assets/51250006/4ada743f-a90a-43e6-a4d7-6ab926329aad)
-
 Ensuring seamless and uninterrupted authentication services demands a robust redundancy strategy for the authentication server. In the face of server failures or maintenance, Active-Active redundant systems provide failover capabilities, guaranteeing continuous access to network resources. This redundancy extends across the entire RADIUS infrastructure, comprising six servers: two each for RADIUS Proxy, RADIUS Authentication, and 2FA.
+
+![RADIUS Flow Diagram](https://github.com/PSScriptSquad/Wiki/assets/51250006/4ada743f-a90a-43e6-a4d7-6ab926329aad)
 
 All RADIUS clients within the network infrastructure are routed to these redundant proxies. Connection request policies are then established on the NPS Proxy servers to manage the distribution of RADIUS traffic among the authentication and 2FA servers. However, native support for synchronizing configurations across these redundant servers and proxies is lacking in Windows.
 
