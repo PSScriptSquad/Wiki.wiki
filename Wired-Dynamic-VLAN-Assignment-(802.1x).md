@@ -4,7 +4,7 @@ Wired Dynamic VLAN Assignment is a networking technology that streamlines networ
 
 # Considerations
 
-Implementing Wireless 802.1X Dynamic VLAN Assignment (DVA) demands meticulous configuration of several key components: the supplicant (user device), authenticator (such as Cisco switches), RADIUS Proxy server, RADIUS Authentication servers, PKI infrastructure, Group Policy, and Active Directory. Each of these elements must be carefully orchestrated to ensure seamless operation and robust security. Delving into the configuration process, every step was meticulously crafted with security at the forefront. Drawing from industry standards like PCI DSS and CIS documentation, I established a stringent minimum-security baseline, which served as the foundation for further enhancing the network's defenses.
+Implementing Wireless 802.1X Dynamic VLAN Assignment (DVA) demands meticulous configuration of several key components: the supplicant (user device), authenticator/client (such as Cisco switches), RADIUS Proxy server, RADIUS Authentication servers, PKI infrastructure, Group Policy, and Active Directory. Each of these elements must be carefully orchestrated to ensure seamless operation and robust security. Delving into the configuration process, every step was meticulously crafted with security at the forefront. Drawing from industry standards like PCI DSS and CIS documentation, I established a stringent minimum-security baseline, which served as the foundation for further enhancing the network's defenses.
 
 ##
 
