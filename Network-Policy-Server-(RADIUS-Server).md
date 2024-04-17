@@ -61,6 +61,6 @@ Authentication can pose challenges as the supplicant can only transmit one set o
 
 ## Configurations
 
-Given the intricacies involved in configuring 802.1x for both wired and wireless networks, each will be allocated its own dedicated page.
+Given the intricacies involved in configuring 802.1x for both wired and wireless networks, each will be allocated their own dedicated pages.
 
 * 
