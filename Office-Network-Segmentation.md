@@ -25,7 +25,7 @@ Additionally, DVA facilitates scalability and agility within the network infrast
 
 # Sounds great, but how?
 
-Leveraging technologies such as Network Policy Server (NPS), Microsoft's implementation of a Remote Authentication Dial-in User Service (RADIUS) Server, and network infrastructure supporting 802.1x authentication, DVA offers a streamlined method for enforcing granular access controls within the network environment.
+Leveraging technologies such as Network Policy Server (NPS), Microsoft's implementation of a Remote Authentication Dial-in User Service (RADIUS) Server, and network infrastructure supporting 802.1x authentication, DVA offers a streamlined method for enforcing granular access controls within the network environment. Given the intricacies involved in configuring 802.1x for both wired and wireless networks, each will be allocated its own dedicated page.
 
 
 
