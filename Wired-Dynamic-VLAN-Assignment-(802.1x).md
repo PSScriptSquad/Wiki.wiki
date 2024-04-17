@@ -1,3 +1,6 @@
+Authentication can pose challenges as the supplicant can only transmit one set of credentials at a time. To address this limitation, we've devised a workaround, exemplified in our wired dynamic VLAN assignment setup. Here, two network policies are employed—one for the computer and another for the user. Through a configured supplicant, designated as "Authentication Mode: user or computer," and with "This network uses a different VLAN for authentication" enabled under Single Sign-On, the computer authenticates prior to user login, allowing for updates and group policy to take effect upon boot. Subsequently, upon user login, authentication occurs, and the user is directed to their designated role-based VLAN.
+
+
 ### Example Configuration 
 #### RADIUS Proxy
 
