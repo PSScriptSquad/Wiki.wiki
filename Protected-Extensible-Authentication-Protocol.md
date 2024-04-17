@@ -12,7 +12,7 @@ The flow diagram for the initial PEAP connection, whether over wireless or wired
 
 <div style="clear: both;">
   <div style="float: left; margin-right 1em;">
-    <img src="![image](https://github.com/PSScriptSquad/Wiki/assets/51250006/aa626f3f-ce9b-4458-b9ce-a450d525006f)" alt="">
+    <img src="https://github.com/PSScriptSquad/Wiki/assets/51250006/aa626f3f-ce9b-4458-b9ce-a450d525006f" alt="">
   </div>
   <div>
     <h2>Some title text</h2>
