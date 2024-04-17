@@ -1,1 +1,5 @@
-Protected Extensible Authentication Protocol
+PEAP, or Protected Extensible Authentication Protocol, serves as a crucial layer in securing authentication processes within network environments. Essentially, PEAP operates by wrapping the Extensible Authentication Protocol (EAP) within a protective shield of encrypted Transport Layer Security (TLS). This encapsulation ensures that sensitive authentication exchanges between a client and a server remain confidential and tamper-proof.
+
+The significance of PEAP lies in its ability to fortify the authentication process, particularly in wireless networks where security is paramount. By leveraging TLS, PEAP establishes a secure channel through which EAP messages can traverse, shielding them from potential eavesdropping or tampering by malicious actors.
+
+Moreover, PEAP offers flexibility in terms of inner authentication methods. These methods, encapsulated within the PEAP-TLS tunnel, provide various options for verifying the identities of clients and servers. Common inner authentication methods include password-based authentication, certificate-based authentication, and token-based authentication, among others. This flexibility allows network administrators to tailor authentication mechanisms to suit the specific security requirements of their environment.
