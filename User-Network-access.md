@@ -43,7 +43,50 @@ Dynamic VLAN Assignment (DVA) relies on three primary components: the supplicant
 
 ![RADIUS Flow Diagram](https://github.com/PSScriptSquad/Wiki/assets/51250006/4ada743f-a90a-43e6-a4d7-6ab926329aad)
 
-To guarantee smooth and uninterrupted authentication services, ensuring redundancy for the authentication server is essential. In case of server failure or maintenance, Active-Active redundant systems offer failover capabilities, reducing downtime and maintaining continuous access to network resources. Achieving redundancy for the authentication server involves configuring redundant RADIUS proxies running Network Policy Server (NPS). All RADIUS clients within the network infrastructure are directed to these redundant proxies. Connection request policies are then established on the NPS Proxy servers to govern the distribution of RADIUS traffic among the authentication servers.
+Ensuring seamless and uninterrupted authentication services demands a robust redundancy strategy for the authentication server. In the face of server failures or maintenance, Active-Active redundant systems provide failover capabilities, guaranteeing continuous access to network resources. This redundancy extends across the entire RADIUS infrastructure, comprising six servers: two each for RADIUS Proxy, RADIUS Authentication, and 2FA.
+
+All RADIUS clients within the network infrastructure are routed to these redundant proxies. Connection request policies are then established on the NPS Proxy servers to manage the distribution of RADIUS traffic among the authentication and 2FA servers. However, native support for synchronizing configurations across these redundant servers and proxies is lacking in Windows.
+
+To overcome this challenge, a meticulous approach was adopted. Initially, a PowerShell script was employed to export the NPS configuration from the primary authentication server to the secondary. This script ran on the secondary server, scheduled to execute at 15-minute intervals, ensuring regular synchronization of policies. However, an unforeseen issue occurred when the primary server crashed, causing the secondary server to copy and import an empty policy.
+
+To remedy this issue, a new script was devised. This revised script, still operating on the secondary server, was configured to copy configurations to the primary server, thus ensuring robust redundancy without the risk of data loss or policy corruption.
+
+```
+Export-NpsConfiguration -Path C:\TEMP\LocalNPSExportedConfig.xml
+
+$CurrentServerNPS = $env:computername
+
+#Create an NPS Sync Event Source if it doesn't already exist
+if (!(get-eventlog -logname "System" -source "NPS-Sync")) {new-eventlog -logname "System" -source "NPS-Sync"}
+ 
+$NPServers = Get-ADGroupMember "RAS and IAS Servers"
+$NPServers | ForEach-Object {
+
+	$NPServerName = $_.Name
+
+	if ($NPServerName -ne $CurrentServerNPS) {
+	
+		#Write an error and exit the script if an exception is ever thrown
+		trap {write-eventlog -logname "System" -eventID 1 -source "NPS-Sync" -EntryType "Error" -Message "An Error occured during NPS Sync: $_. Script run from $($MyInvocation.MyCommand.Definition)"; exit}
+		
+		$NPServerName
+		$TargetSession = New-PSSession -ComputerName $NPServerName
+Copy-Item -ToSession $TargetSession -Path "C:\TEMP\LocalNPSExportedConfig.xml" -Destination "C:\TEMP\LocalNPSExportedConfig.xml" -Recurse 
+		$configExportResult = Invoke-Command -ComputerName $NPServerName -ScriptBlock {
+netsh nps export filename = C:\TEMP\BackupNPSExportedConfig.xml exportPSK = yes}
+		$configImportResult = Invoke-Command -ComputerName $NPServerName -ScriptBlock {
+netsh nps import filename = C:\TEMP\LocalNPSExportedConfig.xml}
+	}
+#Compose and Write Success Event
+$successText = "Network Policy Server Configuration successfully synchronized to $NPServerName.
+
+Export Results: ($NPServerName Backed up NPS configuration to C:\TEMP\BackupNPSExportedConfig.xml)  $configExportResult
+
+Import Results: ($CurrentServerNPS imported the configuration into $NPServerName) 
+```
+
+
+
 
 ### Configuration Summary
 
