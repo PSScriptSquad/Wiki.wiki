@@ -29,7 +29,7 @@ Wired Dynamic VLAN Assignment is a networking technology that streamlines networ
 This configuration is mirrored onto the other RADIUS Proxy server through a PowerShell script found in a subsequent section, ensuring high availability. 
 
 * Connection Request Policies
-    * Ethernet DAV Yealink Phones
+    * Ethernet DVA Yealink Phones
         * Conditions
             * Calling Station ID: 00-15-65*
             * Client Friendly Name:SwitchStack0
@@ -47,10 +47,9 @@ This configuration is mirrored onto the other RADIUS Proxy server through a Powe
             * Authentication Provider Name: Primary
             * Accounting Provider Name: Primary
 
-
 ### RADIUS Authentication Server
 * Connection Request Policies
-    * Ethernet DAV Yealink Phones
+    * Ethernet DVA Yealink Phones
         * Conditions
             * Calling Station ID: 00-15-65*
             * Client IPv4 Address: 10\.3\.210\.170|10\.3\.200\.170
@@ -60,7 +59,7 @@ This configuration is mirrored onto the other RADIUS Proxy server through a Powe
             * Override Authentication: Enabled
             * Authentication Method: EAP
             * Extensible Authentication Protocol Method: PEAP (EAP-MSCHAP v2)
-    * Ethernet DAV
+    * Ethernet DVA
         * Conditions
             * Client IPv4 Address: 10\.3\.210\.170|10\.3\.200\.170
             * NAS IPv4 Address: 10.3.200.1
@@ -70,7 +69,7 @@ This configuration is mirrored onto the other RADIUS Proxy server through a Powe
             * Authentication Method: EAP
             * Extensible Authentication Protocol Method: PEAP (EAP-MSCHAP v2)
 * Network Policies
-   * Ethernet DAV Yealink Phones
+   * Ethernet DVA Yealink Phones
         * Conditions
             * Allowed EAP Types: PEAP (EAP-MSCHAP v2)
             * Authentication Type: EAP
@@ -83,7 +82,7 @@ This configuration is mirrored onto the other RADIUS Proxy server through a Powe
             * Tunnel-Medium-Type: 802
             * Tunnel-Pvt-Group-ID: 60
             * Tunnel-Type: Virtual LANs (VLAN)
-   * Ethernet DAV Printers
+   * Ethernet DVA Printers
         * Conditions
             * Allowed EAP Types: PEAP (EAP-MSCHAP v2)
             * Authentication Type: EAP
@@ -95,7 +94,7 @@ This configuration is mirrored onto the other RADIUS Proxy server through a Powe
             * Tunnel-Medium-Type: 802
             * Tunnel-Pvt-Group-ID: 70
             * Tunnel-Type: Virtual LANs (VLAN)
-   * Ethernet DAV Computer
+   * Ethernet DVA Computer
         * Conditions
             * Allowed EAP Types: PEAP (EAP-MSCHAP v2)
             * Authentication Type: EAP
@@ -107,7 +106,7 @@ This configuration is mirrored onto the other RADIUS Proxy server through a Powe
             * Tunnel-Medium-Type: 802
             * Tunnel-Pvt-Group-ID: 100
             * Tunnel-Type: Virtual LANs (VLAN)
-   * Ethernet DAV 20
+   * Ethernet DVA 20
         * Conditions
             * Allowed EAP Types: PEAP (EAP-MSCHAP v2)
             * Authentication Type: EAP
@@ -117,5 +116,41 @@ This configuration is mirrored onto the other RADIUS Proxy server through a Powe
             * User Groups: Accounting
         * Settings
             * Tunnel-Medium-Type: 802
-            * Tunnel-Pvt-Group-ID: 70
+            * Tunnel-Pvt-Group-ID: 20
+            * Tunnel-Type: Virtual LANs (VLAN)
+   * Ethernet DAV 30
+        * Conditions
+            * Allowed EAP Types: PEAP (EAP-MSCHAP v2)
+            * Authentication Type: EAP
+            * Client IPv4 Address:  10\.3\.210\.170|10\.3\.200\.170
+            * NAS IPv4 Address: 10.3.200.1
+            * NAS Port Type: Ethernet
+            * User Groups: Operations
+        * Settings
+            * Tunnel-Medium-Type: 802
+            * Tunnel-Pvt-Group-ID: 30
+            * Tunnel-Type: Virtual LANs (VLAN)
+   * Ethernet DAV 40
+        * Conditions
+            * Allowed EAP Types: PEAP (EAP-MSCHAP v2)
+            * Authentication Type: EAP
+            * Client IPv4 Address:  10\.3\.210\.170|10\.3\.200\.170
+            * NAS IPv4 Address: 10.3.200.1
+            * NAS Port Type: Ethernet
+            * User Groups: Customer_Service
+        * Settings
+            * Tunnel-Medium-Type: 802
+            * Tunnel-Pvt-Group-ID: 40
+            * Tunnel-Type: Virtual LANs (VLAN)
+   * Ethernet DAV 50
+        * Conditions
+            * Allowed EAP Types: PEAP (EAP-MSCHAP v2)
+            * Authentication Type: EAP
+            * Client IPv4 Address:  10\.3\.210\.170|10\.3\.200\.170
+            * NAS IPv4 Address: 10.3.200.1
+            * NAS Port Type: Ethernet
+            * User Groups: IT Developers
+        * Settings
+            * Tunnel-Medium-Type: 802
+            * Tunnel-Pvt-Group-ID: 50
             * Tunnel-Type: Virtual LANs (VLAN)
