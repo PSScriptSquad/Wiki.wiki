@@ -12,13 +12,14 @@ Wired Dynamic VLAN Assignment is a networking technology that streamlines networ
 
 ## Example Configuration 
 
-| Item              | In Stock | Price |
-| :---------------- | :------: | ----: |
-| Python Hat        |   True   | 23.99 |
-| SQL Hat           |   True   | 23.99 |
-| Codecademy Tee    |  False   | 19.99 |
-| Codecademy Hoodie |  False   | 42.99 |
 
+
+| VLAN | Membership       | Network      |
+| :--- | :--------------: | -----------: |
+| 20   | Accounting       | 10.0.20.0/24 |
+| 30   | Operations       | 10.0.30.0/24 |
+| 40   | Customer service | 10.0.40.0/24 |
+| 50   |  IT & Developers | 10.0.50.0/24 |
 
 ### RADIUS Proxy
 
