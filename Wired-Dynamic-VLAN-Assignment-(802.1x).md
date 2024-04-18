@@ -159,6 +159,8 @@ This configuration is mirrored onto the other RADIUS Proxy server through a Powe
 
 ### Group Policy Configuration 
 
+The laptop, serving as the supplicant, has its wired profile configured through Group Policy. Additionally, the dot3svc service needs to be enabled via Group Policy. As for the wireless profile, it is intricate and should not be manually set by the user.
+
 ![image](https://github.com/PSScriptSquad/Wiki/assets/51250006/ad29d03e-18c9-49b0-9721-d5ae11152ff4)
 
 ![image](https://github.com/PSScriptSquad/Wiki/assets/51250006/418949d5-fdc4-4a07-9cd1-a9262732cf24)
