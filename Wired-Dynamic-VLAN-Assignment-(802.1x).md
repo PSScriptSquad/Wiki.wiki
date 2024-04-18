@@ -156,3 +156,7 @@ This configuration is mirrored onto the other RADIUS Proxy server through a Powe
             * Tunnel-Type: Virtual LANs (VLAN)
 
 ### Switch
+
+### Group Policy Configuration 
+
+![image](https://github.com/PSScriptSquad/Wiki/assets/51250006/74ade88f-c8da-4eb7-b9f7-2320a9302a41)
