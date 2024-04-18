@@ -61,4 +61,4 @@ After traffic aligns with a suitable connection request policy, it proceeds to t
 
 Given the intricacies involved in configuring 802.1x for both wired and wireless networks, each will be allocated its own dedicated page and well as any dependencies.
 
-* 
+* #### [Public Key Infrastructure](https://github.com/PSScriptSquad/Wiki/wiki/Public-Key-Infrastructure) 
