@@ -15,11 +15,11 @@ Wired Dynamic VLAN Assignment is a networking technology that streamlines networ
 
 
 | VLAN | Membership       | Network      |
-| :--- | :--------------: | -----------: |
+| :--- | :--------------  | :----------- |
 | 20   | Accounting       | 10.0.20.0/24 |
 | 30   | Operations       | 10.0.30.0/24 |
 | 40   | Customer service | 10.0.40.0/24 |
-| 50   |  IT & Developers | 10.0.50.0/24 |
+| 50   | IT & Developers  | 10.0.50.0/24 |
 
 ### RADIUS Proxy
 
