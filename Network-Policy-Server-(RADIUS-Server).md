@@ -16,9 +16,9 @@ Ensuring seamless and uninterrupted authentication services demands a robust red
 
 All RADIUS clients within the network infrastructure are routed to these redundant proxies. Connection request policies are then established on the NPS Proxy servers to manage the distribution of RADIUS traffic among the authentication and 2FA servers. However, native support for synchronizing configurations across these redundant servers and proxies is lacking in Windows.
 
-To overcome this challenge, a meticulous approach was adopted. Initially, a PowerShell script was employed to export the NPS configuration from the primary authentication server to the secondary. This script ran on the secondary server, scheduled to execute at 15-minute intervals, ensuring regular synchronization of policies. However, an unforeseen issue occurred when the primary server crashed, causing the secondary server to copy and import an empty policy.
+### Custom 
 
-To remedy this issue, a new script was devised. This revised script, still operating on the secondary server, was configured to copy configurations to the primary server, thus ensuring robust redundancy without the risk of data loss or policy corruption.
+To overcome this challenge, a PowerShell script was employed to export the NPS configuration from the primary authentication server to the secondary. This script ran on the secondary server, scheduled to execute at 15-minute intervals, ensuring regular synchronization of policies. However, an unforeseen issue occurred when the primary server crashed, causing the secondary server to copy and import an empty policy. To remedy this issue, a new script was devised. This revised script, still operating on the secondary server, was configured to copy configurations to the primary server, thus ensuring robust redundancy without the risk of data loss or policy corruption.
 
 ```PowerShell
 Export-NpsConfiguration -Path C:\TEMP\LocalNPSExportedConfig.xml
@@ -53,6 +53,17 @@ Export Results: ($NPServerName Backed up NPS configuration to C:\TEMP\BackupNPSE
 
 Import Results: ($CurrentServerNPS imported the configuration into $NPServerName) 
 ```
+
+The script above is scheduled to run every 15 minutes via the task scheduler, ensuring smooth synchronization. Here are the prerequisites:
+
+1. Compatibility Check: If you have two different OS versions for NPS, the script must be compatible with the older one.
+2. RSAT-AD-PowerShell Addition: If the script isn't running on a Domain Controller, ensure RSAT-AD-PowerShell is added using the command: Add-WindowsFeature RSAT-AD-PowerShell.
+3. PowerShell Version Verification: Confirm PowerShell version 5 by executing: $PSVersionTable.PSVersion. For an upgrade, refer to "Windows Management Framework 5.0" via a Windows update (Reboot required).
+4. WinRM Utilization: The script relies on Windows Remote Management (WinRM) functioning on port 5985, necessitating its opening on the firewall.
+5. Service Account Creation: Establish a service account, such as 'NPSSync,' which should be an Active Directory user and a local administrator for proper execution. While adding it to the Administrators group under the Builtin OU within Active Directory may not be ideal, it's currently the most viable solution. Additionally, ensure this account is included in the Local Administrators group on each RADIUS proxy.
+
+To configure, set the Program/script field to **powershell.exe** and the arguments field to **-noprofile -file "C:\NPS\NPSSync.ps1"** under the actions tab. Under the general tab, select "Run whether user is logged on or not" and "Run with highest privileges." Customize the script for both RADIUS servers and proxies by adjusting the group on line 8. Initially, encountering a DistributedCOM error event 10016 in the logs and script malfunction was common. Following the instructions provided [here](http://cscmblog.blogspot.com/2013/02/dcom-properties-greyed-out-in-windows.html) resolved this issue. Although the instructions didn't explicitly mention it, adding the NPS Sync user to the Launch and Activation Permissions with Local Launch and Local Activation set to allow after modifying registry permissions was crucial. Once completed, revert the registry ownership to NT SERVICE\TrustedInstaller. With these adjustments, NPS Configuration now synchronizes successfully every 15 minutes.
+
 ## Configuration Summary
 
 After traffic aligns with a suitable connection request policy, it proceeds to the network policies, akin to firewall rules, where connections are scrutinized from top to bottom. If no match is found, the traffic is dropped. Network policies constitute the crux of RADIUS server configuration, housing directives from various RADIUS clients. To prevent inadvertent matching of authorization attempts with incorrect network policies, we employ unique RADIUS attributes in the conditions field, ensuring precise client-policy alignment. Typically, the NAS Identifier serves as this unique attribute. Conditions within the network policy encompass NAS port type, defining the OSI model layer 1 type, Active Directory security group constraints, authorization types, and more. 
