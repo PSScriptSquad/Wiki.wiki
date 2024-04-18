@@ -10,9 +10,16 @@ Wired Dynamic VLAN Assignment is a networking technology that streamlines networ
 
 3. Authentication can pose challenges as the supplicant can only transmit one set of credentials at a time. To address this limitation, we've devised a workaround, exemplified in our wired dynamic VLAN assignment setup. Here, two network policies are employed—one for the computer and another for the user. Through a configured supplicant, designated as "Authentication Mode: user or computer," and with "This network uses a different VLAN for authentication" enabled under Single Sign-On, the computer authenticates prior to user login, allowing for updates and group policy to take effect upon boot. Subsequently, upon user login, authentication occurs, and the user is directed to their designated role-based VLAN.
 
-
-
 ## Example Configuration 
+
+| Item              | In Stock | Price |
+| :---------------- | :------: | ----: |
+| Python Hat        |   True   | 23.99 |
+| SQL Hat           |   True   | 23.99 |
+| Codecademy Tee    |  False   | 19.99 |
+| Codecademy Hoodie |  False   | 42.99 |
+
+
 ### RADIUS Proxy
 
 This configuration is mirrored onto the other RADIUS Proxy server through a PowerShell script found in a subsequent section, ensuring high availability. 
@@ -35,11 +42,26 @@ This configuration is mirrored onto the other RADIUS Proxy server through a Powe
         * Settings
             * Authentication Provider Name: Primary
             * Accounting Provider Name: Primary
-    * Wireless DVA
+
+
+### RADIUS Authentication
+* Connection Request Policies
+    * Ethernet DAV Yealink Phones
         * Conditions
-            * Called Station ID:   :SSID$
-            * Client IPv4 Address: ^10\.3\.200\.(5[0-9])$
-            * NAS Port Type: Wireless – Other OR Wireless – IEEE 802.11
+            * Calling Station ID: 00-15-65*
+            * Client IPv4 Address: 10\.3\.210\.170|10\.3\.200\.170
+            * NAS IPv4 Address: 10.3.200.1
+            * NAS Port Type: Ethernet
         * Settings
-            * Authentication Provider Name: Primary
-            * Accounting Provider Name: Primary
+            * Override Authentication: Enabled
+            * Authentication Method: EAP
+            * Extensible Authentication Protocol Method: PEAP (EAP-MSCHAP v2)
+    * Ethernet DAV
+        * Conditions
+            * Client IPv4 Address: 10\.3\.210\.170|10\.3\.200\.170
+            * NAS IPv4 Address: 10.3.200.1
+            * NAS Port Type: Ethernet
+        * Settings
+            * Override Authentication: Enabled
+            * Authentication Method: EAP
+            * Extensible Authentication Protocol Method: PEAP (EAP-MSCHAP v2)
