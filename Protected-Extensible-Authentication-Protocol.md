@@ -10,7 +10,7 @@ Moreover, PEAP offers flexibility in terms of inner authentication methods. Thes
 
 The flow diagram for the initial PEAP connection, whether over wireless or wired networks, encapsulates the MSCHAPv2 authentication method and delineates the sequential steps involved in establishing a secure connection between a client device and an access point or network switch. 
 
-https://github.com/PSScriptSquad/Wiki/assets/51250006/aa626f3f-ce9b-4458-b9ce-a450d525006f
+![PEAP Flow Diagram](https://github.com/PSScriptSquad/Wiki/assets/51250006/aa626f3f-ce9b-4458-b9ce-a450d525006f)
 
 The process commences with the client initializing a connection request to the access point or network switch using the PEAP protocol. In response, the access point or network switch presents its digital certificate to the client, aiming to authenticate its identity and establish a secure communication channel. Subsequently, the client undertakes the validation of the access point's or network switch's certificate, ensuring that it is communicating with a legitimate entity and not a malicious actor.
 
