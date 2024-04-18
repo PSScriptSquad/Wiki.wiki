@@ -27,6 +27,6 @@ Additionally, DVA facilitates scalability and agility within the network infrast
 
 Leveraging technologies such as Network Policy Server (NPS), Microsoft's implementation of a Remote Authentication Dial-in User Service (RADIUS) Server, and network infrastructure supporting 802.1x authentication, DVA offers a streamlined method for enforcing granular access controls within the network environment. Prerequisites such as a Public Key Infrastructure (PKI) are essential to ensure the security and integrity of the authentication process. Given the intricacies involved in configuring 802.1x for both wired and wireless networks, each will be allocated its own dedicated page and well as any dependencies.
 
-
-* #### [Network Policy Server (RADIUS-Server)](https://github.com/PSScriptSquad/Wiki/wiki/Network-Policy-Server-(RADIUS-Server))
-* #### [Public Key Infrastructure](https://github.com/PSScriptSquad/Wiki/wiki/Public-Key-Infrastructure)
+* ##### [Public Key Infrastructure](https://github.com/PSScriptSquad/Wiki/wiki/Public-Key-Infrastructure)
+* ##### [Network Policy Server (RADIUS-Server)](https://github.com/PSScriptSquad/Wiki/wiki/Network-Policy-Server-(RADIUS-Server))
+* ##### [Wired Dynamic VLAN Assignment (802.1x)](https://github.com/PSScriptSquad/Wiki/wiki/Wired-Dynamic-VLAN-Assignment-(802.1x))
