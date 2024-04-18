@@ -1,4 +1,4 @@
-# Introduction
+## Introduction
 
 Wired Dynamic VLAN Assignment is a networking technology that streamlines network management by automatically assigning VLAN memberships to devices connected via Ethernet cables. Unlike static VLANs, which require manual configuration, dynamic VLAN assignment adapts to network changes in real-time, enhancing scalability and flexibility. By leveraging protocols like IEEE 802.1X and RADIUS authentication, it ensures secure access control while dynamically assigning VLANs based on user or device attributes. This approach optimizes network performance, segregates traffic efficiently, and simplifies administration, particularly in large or dynamic environments. With Wired Dynamic VLAN Assignment, organizations can bolster network security, improve resource allocation, and streamline operations, fostering a more agile and responsive infrastructure.
 
@@ -12,8 +12,8 @@ Wired Dynamic VLAN Assignment is a networking technology that streamlines networ
 
 
 
-### Example Configuration 
-#### RADIUS Proxy
+## Example Configuration 
+### RADIUS Proxy
 
 This configuration is mirrored onto the other RADIUS Proxy server through a PowerShell script found in a subsequent section, ensuring high availability. 
 
