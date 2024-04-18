@@ -20,7 +20,7 @@ To overcome this challenge, a meticulous approach was adopted. Initially, a Powe
 
 To remedy this issue, a new script was devised. This revised script, still operating on the secondary server, was configured to copy configurations to the primary server, thus ensuring robust redundancy without the risk of data loss or policy corruption.
 
-```
+```PowerShell
 Export-NpsConfiguration -Path C:\TEMP\LocalNPSExportedConfig.xml
 
 $CurrentServerNPS = $env:computername
