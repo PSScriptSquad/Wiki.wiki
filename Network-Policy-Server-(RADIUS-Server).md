@@ -16,7 +16,7 @@ Ensuring seamless and uninterrupted authentication services demands a robust red
 
 All RADIUS clients within the network infrastructure are routed to these redundant proxies. Connection request policies are then established on the NPS Proxy servers to manage the distribution of RADIUS traffic among the authentication and 2FA servers. However, native support for synchronizing configurations across these redundant servers and proxies is lacking in Windows.
 
-### Custom 
+### Custom Synchronization
 
 To overcome this challenge, a PowerShell script was employed to export the NPS configuration from the primary authentication server to the secondary. This script ran on the secondary server, scheduled to execute at 15-minute intervals, ensuring regular synchronization of policies. However, an unforeseen issue occurred when the primary server crashed, causing the secondary server to copy and import an empty policy. To remedy this issue, a new script was devised. This revised script, still operating on the secondary server, was configured to copy configurations to the primary server, thus ensuring robust redundancy without the risk of data loss or policy corruption.
 
