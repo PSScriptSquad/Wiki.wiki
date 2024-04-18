@@ -159,4 +159,7 @@ This configuration is mirrored onto the other RADIUS Proxy server through a Powe
 
 ### Group Policy Configuration 
 
-![image](https://github.com/PSScriptSquad/Wiki/assets/51250006/74ade88f-c8da-4eb7-b9f7-2320a9302a41)
+![image](https://github.com/PSScriptSquad/Wiki/assets/51250006/ad29d03e-18c9-49b0-9721-d5ae11152ff4)
+
+![image](https://github.com/PSScriptSquad/Wiki/assets/51250006/418949d5-fdc4-4a07-9cd1-a9262732cf24)
+
