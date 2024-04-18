@@ -154,3 +154,5 @@ This configuration is mirrored onto the other RADIUS Proxy server through a Powe
             * Tunnel-Medium-Type: 802
             * Tunnel-Pvt-Group-ID: 50
             * Tunnel-Type: Virtual LANs (VLAN)
+
+### Switch
