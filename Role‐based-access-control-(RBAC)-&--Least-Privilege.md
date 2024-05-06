@@ -119,7 +119,8 @@ convention to ensure standardization
 
 In a role-based access control system, users are assigned to specific groups based on their roles, enabling dynamic configuration of various resources such as network VLANs, folder permissions, mapped drives, SQL permissions, VPN access, local printers, and even badge access. Each of these configurations typically constitutes its own project, requiring meticulous attention to detail and careful management. However, the hierarchical structure of role-based security groups facilitates this process by providing a clear organizational framework. Without this hierarchical structure, the complexity of managing access to multiple resources for individual users would be overwhelming and prone to errors. Therefore, the role-based hierarchical security group organizational structure plays a pivotal role in ensuring efficient and secure access control in business environments.
 
-* ### [User Network Access](https://github.com/PSScriptSquad/Wiki/wiki/User-Network-Access)
+* ### [Office Network Segmentation](https://github.com/PSScriptSquad/Wiki/wiki/Office-Network-Segmentation)
+* ### [OpenVPN Access Server](https://github.com/PSScriptSquad/Wiki/wiki/OpenVPN-Access-Server)
 
 ## External Resources
 
