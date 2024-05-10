@@ -10,20 +10,4 @@ This approach accounts for Turbo Boost and performance states, but it has a down
 
 Task Manager is the default source for CPU utilization, and people often trust it blindly. However, if other tools disagree, it doesn't necessarily mean they're incorrect. Both Processor Time and Processor Utility have their merits, but the ultimate goal is to identify when a server is overloaded and take action to alleviate it quickly. Identifying thresholds that correspond to this goal, regardless of the measurement approach, should satisfy the requirement, along with ensuring the sample size and frequency match the SLA.
 
-I run this ScriptBlock via Invoke-Command once per minute. I manipulate the data further locally to be ingested into PRTG.
-
-```
-$SB = {  
-    (Get-Counter '\Processor Information(*)\% Processor Utility' -SampleInterval 1 -MaxSamples 20).CounterSamples |
-        Select InstanceName, CookedValue |
-    Group-Object -Property InstanceName | % {
-        $Stats = $_.Group | Measure-Object -Property CookedValue -Average -Maximum
-        [PSCustomObject]@{
-            'Timestamp' = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss.ms")
-            'Name' = $_.name
-            'Average' = [math]::round(($Stats).Average,2)
-            'Maximum' = [math]::round(($Stats).Maximum,2)
-        }
-    }
-}
-```
+I've created a function called [Get-ProcessorUtilization](https://github.com/PSScriptSquad/SharedFunctions/blob/main/Get-ProcessorUtilization.ps1), scheduled to run every minute. Afterwards, I process the data locally before feeding it into PRTG.
