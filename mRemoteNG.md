@@ -1,7 +1,7 @@
 ```
 cmd
 
-/c PowerShell.exe -ExecutionPolicy Bypass -File "\\schools.gcps1.gwin\Groups$\InformationManagement\Private\EDS\Scripts\RyanScripts\Functions\Invoke-RunAs.ps1" -netOnly -Username "SB.gcps5.gwin\T1-9202490013" -Password "aSDRgQX2,%4X,nv" -program "mmc.exe" -arguments "C:\Users\Public\Documents\SB.gcps5.gwin_Console.msc /server=MS01ACDCX01.SB.gcps5.gwin"
+/c PowerShell.exe -ExecutionPolicy Bypass -File ".\Scripts\RyanScripts\Functions\Invoke-RunAs.ps1" -netOnly -Username "SB.gcps5.gwin\T1-9202490013" -Password "aSDRgQX2,%4X,nv" -program "mmc.exe" -arguments "C:\Users\Public\Documents\SB.gcps5.gwin_Console.msc /server=MS01ACDCX01.SB.gcps5.gwin"
 ```
 
 Invoke-RunAs.ps1
