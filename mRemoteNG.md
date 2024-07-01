@@ -1,7 +1,7 @@
 ```
 cmd
 
-/c PowerShell.exe -ExecutionPolicy Bypass -File ".\Scripts\RyanScripts\Functions\Invoke-RunAs.ps1" -netOnly -Username "%Domain%\%Username%" -Password %Password% -program "mmc.exe" -arguments "C:\Users\Public\Documents\SB.gcps5.gwin_Console.msc /server=MS01ACDCX01.SB.gcps5.gwin"
+/c PowerShell.exe -ExecutionPolicy Bypass -File ".\Scripts\RyanScripts\Functions\Invoke-RunAs.ps1" -netOnly -Username "%Domain%\%Username%" -Password %Password% -program "mmc.exe" -arguments "C:\Users\Public\Documents\_Console.msc /server=DC.FQDN"
 ```
 
 Invoke-RunAs.ps1
@@ -26,9 +26,52 @@ param(
         [string]$arguments
     )
 
-$pwSecureString = ConvertTo-SecureString $Password -AsPlainText -Force
-$Cred = New-Object System.Management.Automation.PSCredential -ArgumentList ($Username, $pwSecureString)
+function Include-AdditionalScripts {
+    <#
+        .SYNOPSIS
+            Function to include additional PowerShell script files based on the environment.
+        .DESCRIPTION
+            The Include-AdditionalScripts function includes specified PowerShell script files
+            based on the environment in which the script is running (PowerShell ISE, VS Code,
+            or other environments). It recursively searches for script files in the specified
+            Functions directory and executes them.
+        .EXAMPLE
+            Include-AdditionalScripts -ScriptFileNames @("Get-ADUserProperties.ps1")
+            Includes the script file 'Get-ADUserProperties.ps1' in the current PowerShell environment.
+        .NOTES
+            Author: Ryan Whitlock
+            Date: 06.20.2024
+            Version: 1.0
+            Changes: Initial release
+    #>
+     param (
+        [string[]]$ScriptFileNames
+    )
 
+    # Determine the base path for the Functions directory
+    $basePath = if ($psISE) {
+        Split-Path $psISE.CurrentFile.FullPath
+    } elseif ($env:TERM_PROGRAM -eq 'vscode') {
+        $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath('.\')
+    } else {
+        $PSScriptRoot
+    }
+
+    # Join the base path with the Functions directory
+    $functionsPath = Join-Path -Path $basePath -ChildPath 'Functions'
+
+    # Get the script files and include them
+    Get-ChildItem -Path $functionsPath -Recurse -Include $ScriptFileNames | ForEach-Object {
+        . $_.FullName
+    }
+}
+
+. Include-AdditionalScripts -ScriptFileNames @( "Test-Credential.ps1" )
+
+$pwSecureString = ConvertTo-SecureString $Password -AsPlainText -Force
+$UntestedCred = New-Object System.Management.Automation.PSCredential -ArgumentList ($Username, $pwSecureString)
+
+$Cred = Test-Credential -Credentials $UntestedCred
 
 Add-Type -TypeDefinition @'
 using System;
