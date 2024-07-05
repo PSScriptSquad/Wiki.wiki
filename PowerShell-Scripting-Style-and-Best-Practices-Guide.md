@@ -280,3 +280,73 @@ When combining the output of multiple types of objects, they should generally be
 $user, $group, $org = Get-UserGroupOrg
 ```
 2. **Out-Default:** If you must return multiple object types from an external command, name your function in such a way that it's obvious to users that you're returning multiple things. You must call Out-Default separately for each type of object to ensure that the outputs don't get mixed up by the formatter.
+
+## Documentation and Comments
+### Write Comment-based Help
+Always include comment-based help in your scripts and functions. To ensure the documentation remains with the function and is easy to update, place the documentation comments inside the function, ideally at the top.
+Comment-based help is formatted as follows:
+```
+function Get-Example {
+    <#
+    .SYNOPSIS
+        A brief description of the function or script.
+
+    .DESCRIPTION
+        A longer description.
+
+    .PARAMETER FirstParameter
+        Description of each of the parameters.
+
+    .PARAMETER SecondParameter
+        Description of each of the parameters.
+
+    .INPUTS
+        Description of objects that can be piped to the script.
+
+    .OUTPUTS
+        Description of objects that are output by the script.
+
+    .EXAMPLE
+        Example of how to run the script.
+
+    .LINK
+        Links to further documentation.
+
+    .NOTES
+           Name: Get-Example
+            Author: [Author]
+            Date: MM.DD.YYYY
+            Version: 1.0
+            Changes: Initial release  
+    #>
+```
+Users can view comment-based help by typing help `Get-Example` or `Get-Example -?`.
+Ensure your help is genuinely helpful. For instance, if you have a tool named `Get-LOBAppUser`, don't just write "Gets LOB App Users." Provide meaningful descriptions and usage examples.
+
+## Naming Conventions
+### Use Full Command Names
+Prefer using the full, explicit names for commands and parameters rather than relying on aliases or abbreviations. This practice enhances the readability and maintainability of your scripts, especially for those who may not be familiar with all the available PowerShell commands.
+```
+# Do not write:
+gps -Name Explorer
+
+# Instead write:
+Get-Process -Name Explorer
+```
+### Use Full Parameter Names
+PowerShell scripts are often read and maintained by different people over time. Using full parameter names ensures clarity and reduces the risk of misunderstandings or errors, particularly for readers who might not be familiar with the command you are using. Additionally, being explicit with parameter names helps prevent bugs that could arise if future updates to the command change the parameter sets.
+```
+# Do not write:
+Get-Process Explorer
+
+# Instead write:
+Get-Process -Name Explorer
+```
+### Capitalization Conventions
+In the Code Layout and Formatting chapter, there is a section on [capitalization conventions](https://github.com/PSScriptSquad/Wiki/wiki/PowerShell-Scripting-Style-and-Best-Practices-Guide/_edit#_Capitalization_Conventions).
+
+### Cmdlet Naming
+In the Code Layout and Formatting chapter, there is a section on [Cmdlet Naming](https://github.com/PSScriptSquad/Wiki/wiki/PowerShell-Scripting-Style-and-Best-Practices-Guide/_edit#_Cmdlet_Naming).
+
+### Parameter Naming
+In the Code Layout and Formatting chapter, there is a section on [Parameter Naming](https://github.com/PSScriptSquad/Wiki/wiki/PowerShell-Scripting-Style-and-Best-Practices-Guide/_edit#_Parameter_Naming).
