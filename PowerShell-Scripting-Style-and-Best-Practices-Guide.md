@@ -8,6 +8,16 @@ After years of scripting and reviewing others' scripts, I have developed a style
 ## Contents
 
 ## Credits
+The authors of the [PowerShell Practice and Style guide](https://poshcode.gitbook.io/powershell-practice-and-style) deserve credit:
+
+The Community Book of PowerShell Practices was originally compiled and edited by Don Jones and Matt Penny with input from the Windows PowerShell community on PowerShell.org.
+Portions copyright (c) Don Jones, Matt Penny, 2014-2015
+
+The PowerShell Style Guide was originally created by Carlos Perez, for his students, and all the good parts were written by him.
+Portions copyright (c) Carlos Perez, 2015
+
+Any mistakes in either of these documents are there because Joel Bennett got involved. Please submit issues and help us correct them.
+Portions copyright (c) Joel Bennett, 2015
 
 # Style Guide
 ## Code Layout and Formatting
